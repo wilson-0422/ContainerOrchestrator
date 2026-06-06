@@ -1,0 +1,62 @@
+{{define "content"}}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h2 class="mb-4"><i class="bi bi-plus-circle text-primary"></i> 创建集群</h2>
+        {{if .Error}}
+        <div class="alert alert-danger">{{.Error}}</div>
+        {{end}}
+        <div class="card">
+            <div class="card-body">
+                <form method="POST" action="/clusters/create">
+                    <div class="mb-3">
+                        <label class="form-label">集群名称</label>
+                        <input type="text" name="name" class="form-control" placeholder="如：生产集群-北京" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">区域</label>
+                        <input type="text" name="region" class="form-control" placeholder="如：华北-北京" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Kubernetes 版本</label>
+                        <select name="version" class="form-select">
+                            <option value="v1.29.0">v1.29.0</option>
+                            <option value="v1.28.5" selected>v1.28.5</option>
+                            <option value="v1.27.3">v1.27.3</option>
+                        </select>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label">节点数</label>
+                            <input type="number" name="node_count" class="form-control" value="3" min="1" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">CPU 总量 (核)</label>
+                            <input type="number" name="cpu_total" class="form-control" value="16" step="0.1" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">内存总量 (GB)</label>
+                            <input type="number" name="memory_total" class="form-control" value="64" step="0.1" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">状态</label>
+                        <select name="status" class="form-select">
+                            <option value="active">active</option>
+                            <option value="pending">pending</option>
+                            <option value="creating">creating</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">描述</label>
+                        <textarea name="description" class="form-control" rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> 创建</button>
+                    <a href="/clusters" class="btn btn-secondary">取消</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{{end}}
+
+{{template "layout.html" .}}

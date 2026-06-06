@@ -1,0 +1,54 @@
+{{define "content"}}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h2 class="mb-4"><i class="bi bi-plus-circle text-danger"></i> 创建弹性伸缩策略</h2>
+        {{if .Error}}
+        <div class="alert alert-danger">{{.Error}}</div>
+        {{end}}
+        <div class="card">
+            <div class="card-body">
+                <form method="POST" action="/scaling/create">
+                    <div class="mb-3">
+                        <label class="form-label">策略名称</label>
+                        <input type="text" name="name" class="form-control" placeholder="如：API网关-CPU弹性" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">关联服务ID</label>
+                        <input type="number" name="service_id" class="form-control" value="1" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">策略类型</label>
+                        <select name="policy_type" class="form-select">
+                            <option value="cpu">CPU 使用率</option>
+                            <option value="memory">内存使用率</option>
+                            <option value="requests">请求量</option>
+                        </select>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label">最小副本数</label>
+                            <input type="number" name="min_replicas" class="form-control" value="1" min="1" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">最大副本数</label>
+                            <input type="number" name="max_replicas" class="form-control" value="10" min="1" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">阈值</label>
+                            <input type="number" name="threshold" class="form-control" value="80" step="0.1" required>
+                        </div>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" name="enabled" class="form-check-input" id="enabled" checked>
+                        <label class="form-check-label" for="enabled">启用策略</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> 创建</button>
+                    <a href="/scaling" class="btn btn-secondary">取消</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{{end}}
+
+{{template "layout.html" .}}

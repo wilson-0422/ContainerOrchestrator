@@ -1,0 +1,58 @@
+{{define "content"}}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-diagram-3 text-primary"></i> {{.Cluster.Name}}</h2>
+    <a href="/clusters" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> 返回列表</a>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header"><i class="bi bi-info-circle"></i> 基本信息</div>
+            <div class="card-body">
+                <table class="table table-borderless">
+                    <tr><td class="text-muted">集群名称</td><td><strong>{{.Cluster.Name}}</strong></td></tr>
+                    <tr><td class="text-muted">区域</td><td>{{.Cluster.Region}}</td></tr>
+                    <tr><td class="text-muted">版本</td><td><code>{{.Cluster.Version}}</code></td></tr>
+                    <tr><td class="text-muted">状态</td><td>
+                        {{if eq .Cluster.Status "active"}}
+                        <span class="badge bg-success">运行中</span>
+                        {{else}}
+                        <span class="badge bg-secondary">{{.Cluster.Status}}</span>
+                        {{end}}
+                    </td></tr>
+                    <tr><td class="text-muted">描述</td><td>{{.Cluster.Description}}</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header"><i class="bi bi-hdd-stack"></i> 资源概况</div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-4">
+                        <div class="p-3 bg-light rounded">
+                            <h3 class="text-primary">{{.Cluster.NodeCount}}</h3>
+                            <small>节点数</small>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="p-3 bg-light rounded">
+                            <h3 class="text-success">{{.Cluster.CPUTotal}}</h3>
+                            <small>CPU (核)</small>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="p-3 bg-light rounded">
+                            <h3 class="text-info">{{.Cluster.MemoryTotal}}</h3>
+                            <small>内存 (GB)</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{{end}}
+
+{{template "layout.html" .}}

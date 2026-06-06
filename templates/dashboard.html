@@ -1,0 +1,148 @@
+{{define "content"}}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-speedometer2 text-primary"></i> 仪表盘</h2>
+    <span class="text-muted"><i class="bi bi-clock"></i> 实时数据</span>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-2">
+        <div class="card border-primary h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-diagram-3 display-6 text-primary"></i>
+                <h3 class="mt-2">{{.ClusterCount}}</h3>
+                <small class="text-muted">集群总数</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card border-success h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-server display-6 text-success"></i>
+                <h3 class="mt-2">{{.NodeCount}}</h3>
+                <small class="text-muted">节点总数</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card border-info h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-cpu display-6 text-info"></i>
+                <h3 class="mt-2">{{.ServiceCount}}</h3>
+                <small class="text-muted">服务总数</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card border-warning h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-cloud-upload display-6 text-warning"></i>
+                <h3 class="mt-2">{{.DeployCount}}</h3>
+                <small class="text-muted">部署总数</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card border-danger h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-arrows-angle-expand display-6 text-danger"></i>
+                <h3 class="mt-2">{{.PolicyCount}}</h3>
+                <small class="text-muted">弹性策略</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card border-secondary h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-box display-6 text-secondary"></i>
+                <h3 class="mt-2">{{.TotalPods}}</h3>
+                <small class="text-muted">容器实例</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header"><i class="bi bi-graph-up"></i> CPU 使用率</div>
+            <div class="card-body">
+                <canvas id="cpuChart" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header"><i class="bi bi-memory"></i> 内存使用率</div>
+            <div class="card-body">
+                <canvas id="memoryChart" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header"><i class="bi bi-diagram-3"></i> 集群资源概览</div>
+            <div class="card-body">
+                <canvas id="clusterResourceChart" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header"><i class="bi bi-pie-chart"></i> 资源指标分布</div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-4">
+                        <div class="p-3 bg-light rounded">
+                            <h5 class="text-primary">{{printf "%.1f" .AvgCPU}}%</h5>
+                            <small>平均 CPU</small>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="p-3 bg-light rounded">
+                            <h5 class="text-success">{{printf "%.1f" .AvgMemory}}%</h5>
+                            <small>平均内存</small>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="p-3 bg-light rounded">
+                            <h5 class="text-info">{{printf "%.1f" .TotalCPU}} 核</h5>
+                            <small>总 CPU</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="row text-center mt-3">
+                    <div class="col-4">
+                        <div class="p-3 bg-light rounded">
+                            <h5 class="text-info">{{printf "%.0f" .TotalMemory}} GB</h5>
+                            <small>总内存</small>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="p-3 bg-light rounded">
+                            <h5>{{.TotalPods}}</h5>
+                            <small>运行容器</small>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="p-3 bg-light rounded">
+                            <h5>{{.ClusterCount}}</h5>
+                            <small>集群</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    initDashboardCharts();
+});
+</script>
+{{end}}
+
+{{template "layout.html" .}}

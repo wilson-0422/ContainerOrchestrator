@@ -1,0 +1,63 @@
+{{define "content"}}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h2 class="mb-4"><i class="bi bi-plus-circle text-warning"></i> 创建部署</h2>
+        {{if .Error}}
+        <div class="alert alert-danger">{{.Error}}</div>
+        {{end}}
+        <div class="card">
+            <div class="card-body">
+                <form method="POST" action="/deployments/create">
+                    <div class="mb-3">
+                        <label class="form-label">部署名称</label>
+                        <input type="text" name="name" class="form-control" placeholder="如：api-gateway-deploy" required>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">所属服务ID</label>
+                            <input type="number" name="service_id" class="form-control" value="1" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">所属集群ID</label>
+                            <input type="number" name="cluster_id" class="form-control" value="1" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">版本</label>
+                        <input type="text" name="version" class="form-control" value="v1.0.0" required>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label">副本数</label>
+                            <input type="number" name="replicas" class="form-control" value="1" min="1" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">就绪副本数</label>
+                            <input type="number" name="ready_replicas" class="form-control" value="0" min="0" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">部署策略</label>
+                            <select name="strategy" class="form-select">
+                                <option value="RollingUpdate">RollingUpdate</option>
+                                <option value="Recreate">Recreate</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">状态</label>
+                        <select name="status" class="form-select">
+                            <option value="pending">pending</option>
+                            <option value="running">running</option>
+                            <option value="failed">failed</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> 创建</button>
+                    <a href="/deployments" class="btn btn-secondary">取消</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{{end}}
+
+{{template "layout.html" .}}

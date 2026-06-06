@@ -1,0 +1,51 @@
+{{define "content"}}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-arrows-angle-expand text-danger"></i> 弹性伸缩策略</h2>
+    <a href="/scaling/create" class="btn btn-primary"><i class="bi bi-plus-lg"></i> 创建策略</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead class="table-light">
+            <tr>
+                <th>ID</th>
+                <th>策略名称</th>
+                <th>类型</th>
+                <th>最小副本</th>
+                <th>最大副本</th>
+                <th>阈值</th>
+                <th>状态</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{range .Policies}}
+            <tr>
+                <td>{{.ID}}</td>
+                <td><strong>{{.Name}}</strong></td>
+                <td>
+                    {{if eq .PolicyType "cpu"}}
+                    <span class="badge bg-primary">CPU</span>
+                    {{else if eq .PolicyType "memory"}}
+                    <span class="badge bg-success">内存</span>
+                    {{else}}
+                    <span class="badge bg-info">{{.PolicyType}}</span>
+                    {{end}}
+                </td>
+                <td><span class="badge bg-secondary">{{.MinReplicas}}</span></td>
+                <td><span class="badge bg-dark">{{.MaxReplicas}}</span></td>
+                <td>{{.Threshold}}</td>
+                <td>
+                    {{if .Enabled}}
+                    <span class="badge bg-success">已启用</span>
+                    {{else}}
+                    <span class="badge bg-danger">已禁用</span>
+                    {{end}}
+                </td>
+            </tr>
+            {{end}}
+        </tbody>
+    </table>
+</div>
+{{end}}
+
+{{template "layout.html" .}}

@@ -1,0 +1,65 @@
+{{define "content"}}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-graph-up text-primary"></i> 资源监控</h2>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header"><i class="bi bi-graph-up"></i> CPU & 内存使用趋势</div>
+            <div class="card-body">
+                <canvas id="metricsChart" height="300"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-hover table-sm">
+        <thead class="table-light">
+            <tr>
+                <th>ID</th>
+                <th>集群ID</th>
+                <th>CPU使用</th>
+                <th>内存使用</th>
+                <th>磁盘使用</th>
+                <th>网络RX</th>
+                <th>网络TX</th>
+                <th>容器数</th>
+                <th>记录时间</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{range .Metrics}}
+            <tr>
+                <td>{{.ID}}</td>
+                <td>{{.ClusterID}}</td>
+                <td>
+                    <div class="progress" style="height: 18px;">
+                        <div class="progress-bar {{if gt .CPUUsage 80.0}}bg-danger{{else if gt .CPUUsage 60.0}}bg-warning{{else}}bg-success{{end}}" style="width: {{printf "%.0f" .CPUUsage}}%">{{printf "%.1f" .CPUUsage}}%</div>
+                    </div>
+                </td>
+                <td>
+                    <div class="progress" style="height: 18px;">
+                        <div class="progress-bar {{if gt .MemoryUsage 80.0}}bg-danger{{else if gt .MemoryUsage 60.0}}bg-warning{{else}}bg-success{{end}}" style="width: {{printf "%.0f" .MemoryUsage}}%">{{printf "%.1f" .MemoryUsage}}%</div>
+                    </div>
+                </td>
+                <td>{{printf "%.1f" .DiskUsage}}%</td>
+                <td>{{printf "%.1f" .NetworkRX}} MB</td>
+                <td>{{printf "%.1f" .NetworkTX}} MB</td>
+                <td><span class="badge bg-primary">{{.PodCount}}</span></td>
+                <td><small>{{.RecordedAt.Format "01-02 15:04"}}</small></td>
+            </tr>
+            {{end}}
+        </tbody>
+    </table>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    initMetricsChart();
+});
+</script>
+{{end}}
+
+{{template "layout.html" .}}
